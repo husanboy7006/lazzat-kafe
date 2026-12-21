@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazzat kafe</title>
+<meta name="claude:search" content="Namunaviy kafe sayti milliy uslubda: ko'k-oq rishton naqshlari, gumbaz shaklidagi rasm ramkalari va taom fotosuratlari. Foydalanuvchi menyudan taom tanlab savatga qo'shadi va buyurtma matnini Telegramga yuboradi. Restoran landing page, onlayn menyu, o'zbek oshxonasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1530);--ink:light-dark(#13213f,#eef2fb);--mute:light-dark(#55627d,#a9b5cf);
+--blue:#1c4597;--deep:#0d2a66;--tq:#2aa6b8;--gold:#e9a72b;
+--soft:light-dark(#eef3fc,#112049);--card:light-dark(#ffffff,#0f1d42);--line:light-dark(#d5dff2,#22356b);
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.6'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E");
+--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%231c4597'/%3E%3Cpath d='M0 12 Q12 0 24 12 T48 12' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23e9a72b'/%3E%3Ccircle cx='36' cy='12' r='3' fill='%232aa6b8'/%3E%3Cpath d='M0 3h48M0 21h48' stroke='%23ffffff' stroke-opacity='.5'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3,.logo{font-family:Philosopher,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+button{font:800 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:0 22px;transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{height:24px;background:var(--band) repeat-x}
+
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{font-size:28px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;white-space:nowrap;font-weight:600}
+nav a:hover{background:#ffffff1f}
+.cartbtn{background:var(--gold);color:#2b1a00;white-space:nowrap}
+
+.hero{background:var(--blue) var(--pat);color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,64px)}
+.hero p{font-size:19px;max-width:32em;opacity:.95;margin:18px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gold{background:var(--gold);color:#2b1a00}
+.ghost{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
+.arch{position:relative;justify-self:center;width:min(100%,460px)}
+.arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 24px 24px/34% 34% 24px 24px;border:8px solid #fff;box-shadow:0 24px 60px #0007}
+.arch::before{content:"";position:absolute;inset:-18px;border:2px solid #ffffff66;border-radius:50% 50% 34px 34px/36% 36% 34px 34px}
+.stamp{position:absolute;left:-14px;bottom:28px;background:var(--gold);color:#2b1a00;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 8px 20px #0005}
+
+.facts{background:var(--deep);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:22px;text-align:center}
+.facts b{display:block;font:700 30px Philosopher,serif;color:var(--gold)}
+.facts span{font-size:14px;opacity:.85}
+
+section{padding:64px 0}
+.head{text-align:center;margin-bottom:28px}
+.head h2{font-size:clamp(34px,5vw,48px);color:var(--blue)}
+:root[data-theme=dark] .head h2{color:#8fb1ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .head h2{color:#8fb1ff}}
+.head p{color:var(--mute);margin:8px 0 0}
+.orn{display:block;margin:10px auto 0;width:150px;height:16px}
+.tabs{display:flex;justify-content:center;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:24px}
+.tabs button{background:var(--soft);color:var(--ink);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px #0d2a6612}
+.item .pic{aspect-ratio:16/11;overflow:hidden;border-bottom:6px solid var(--blue);position:relative}
+.item .pic::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--band);background-size:24px 12px}
+.item .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:23px}
+.item p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font:800 19px "Nunito Sans",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .price{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
+.add{background:var(--blue);color:#fff}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{background:var(--soft);color:var(--ink);padding:0;width:46px;box-shadow:inset 0 0 0 1px var(--line)}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+
+.about{background:var(--blue) var(--pat);color:#fff}
+.about .head h2,:root .about .head h2{color:#fff!important}
+.about .head p{color:#dbe6ff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stats div{background:#ffffff14;border:1px solid #ffffff33;border-radius:22px;padding:22px;text-align:center}
+.stats b{display:block;font:700 clamp(34px,4.5vw,46px) Philosopher,serif;color:var(--gold)}
+.stats p{margin:6px 0 0;opacity:.92}
+
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:stretch}
+.contact .head{text-align:left}
+.contact dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px 14px}
+.contact dt{color:var(--mute)}.contact dd{margin:0;font-weight:800}
+.map{border-radius:22px;background:var(--deep) var(--pat);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:240px}
+.map svg{width:100%;height:130px}
+
+footer{background:var(--deep);color:#dbe6ff;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.note{opacity:.75}
+
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#06123088}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:14px}
+.dlg h3{font-size:30px;color:var(--blue)}
+:root[data-theme=dark] .dlg h3{color:#8fb1ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg h3{color:#8fb1ff}}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lines li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.total{font:800 22px "Nunito Sans",sans-serif}
+.dlg label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.dlg input{font:16px "Nunito Sans",sans-serif;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.tg{background:var(--tq);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;min-height:46px;padding:0 22px;font-weight:800}
+.close{background:var(--soft);color:var(--ink)}
+.msg{font-size:14px;color:var(--mute);min-height:1.2em;margin:0}
+
+@media(max-width:760px){
+ .hero{padding-top:28px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+ .arch{width:min(66%,260px);order:-1}
+ .arch img{aspect-ratio:5/6}
+ .stamp{left:-24px;bottom:16px;font-size:14px;padding:8px 14px}
+ nav{display:none}
+ .facts b{font-size:22px}
+ .contact .head{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e9a72b" stroke-width="2.4"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#fff"/></svg>Lazzat kafe</a>
+  <nav aria-label="Bo'limlar">
+   <a href="#menyu">Menyu</a><a href="#biz">Biz haqimizda</a><a href="#aloqa">Aloqa</a>
+  </nav>
+  <button class="cartbtn" id="cartBtn" type="button">Savat · <span id="cartCount">0</span></button>
+ </div>
+</header>
+<div class="band" aria-hidden="true"></div>
+
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Haqiqiy o'zbek oshi va milliy taomlar</h1>
+   <p>Qozonda tayyorlangan osh, tandir non va xushbo'y choy. Taomlarni tanlang, savatga qo'shing va Telegram orqali buyurtma bering.</p>
+   <div class="acts">
+    <button class="gold" type="button" id="goMenu">Menyuni ko'rish</button>
+    <button class="ghost" type="button" id="goCall">Joy band qilish</button>
+   </div>
+  </div>
+  <figure class="arch" style="margin:0">
+   <img src="img/hero.jpg" alt="Rishton laganda osh, yonida tuzlangan sabzavotlar" width="1200" height="1000">
+   <span class="stamp">Har kuni yangi osh</span>
+  </figure>
+ </div>
+</div>
+<div class="facts">
+ <div class="wrap">
+  <div><b>40 daqiqa</b><span>yetkazib berish</span></div>
+  <div><b>09:00–23:00</b><span>har kuni ochiq</span></div>
+  <div><b>Bepul</b><span>150 000 so'mdan</span></div>
+ </div>
+</div>
+<div class="band" aria-hidden="true"></div>
+
+<section id="menyu">
+ <div class="wrap">
+  <div class="head">
+   <h2>Menyu</h2>
+   <svg class="orn" viewBox="0 0 150 16" aria-hidden="true"><path d="M0 8h55M95 8h55" stroke="#2aa6b8" stroke-width="2"/><g fill="none" stroke="#1c4597" stroke-width="2"><rect x="68" y="1" width="14" height="14" transform="rotate(45 75 8)"/></g><circle cx="75" cy="8" r="3" fill="#e9a72b"/></svg>
+   <p>Narxlar so'mda. Savatdagi buyurtma Telegram orqali yuboriladi.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="about" id="biz">
+ <div class="wrap">
+  <div class="head">
+   <h2>Biz haqimizda</h2>
+   <p>Oilaviy kafe: har kuni ertalab oshni yangi damlaymiz, nonni tandirda yopamiz.</p>
+  </div>
+  <div class="stats">
+   <div><b>12 yil</b><p>bir xil retsept va bir xil oshpaz</p></div>
+   <div><b>80 o'rin</b><p>to'y va tadbirlar uchun alohida zal</p></div>
+   <div><b>Bozordan</b><p>har kuni yangi go'sht va sabzavot</p></div>
+  </div>
+ </div>
+</section>
+<div class="band" aria-hidden="true"></div>
+
+<section class="contact" id="aloqa">
+ <div class="wrap">
+  <div>
+   <div class="head">
+    <h2>Aloqa</h2>
+    <p>Joy band qilish yoki savollar uchun yozing yoki qo'ng'iroq qiling.</p>
+   </div>
+   <dl>
+    <dt>Telefon</dt><dd><a href="tel:+998901234567">+998 90 123 45 67</a></dd>
+    <dt>Telegram</dt><dd><a href="https://t.me/lazzat_kafe_demo">@lazzat_kafe_demo</a></dd>
+    <dt>Manzil</dt><dd>Toshkent sh., Chilonzor tumani, 9-kvartal</dd>
+    <dt>Ish vaqti</dt><dd>Har kuni 09:00–23:00</dd>
+   </dl>
+  </div>
+  <div class="map" aria-label="Xarita sxemasi">
+   <svg viewBox="0 0 300 130" aria-hidden="true">
+    <path d="M0 42 H300 M0 98 H300 M70 0 V130 M200 0 V130" stroke="#ffffff40" stroke-width="12"/>
+    <path d="M0 42 H300 M0 98 H300 M70 0 V130 M200 0 V130" stroke="#ffffff30" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="135" cy="70" r="18" fill="#e9a72b"/><circle cx="135" cy="70" r="7" fill="#0d2a66"/>
+   </svg>
+   <div><b>Mo'ljal:</b> Chilonzor metro bekatidan 5 daqiqa piyoda.</div>
+  </div>
+ </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+<footer>
+ <div class="wrap">
+  <span>© Lazzat kafe</span>
+  <span class="note">Bu namunaviy sayt: nom, narx, telefon va manzil o'ylab topilgan. Rasmlar: Pexels (bepul litsenziya).</span>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+ <div class="band" aria-hidden="true"></div>
+ <div class="dlg">
+  <h3 id="dlgT">Buyurtmangiz</h3>
+  <ul class="lines" id="lines"></ul>
+  <div class="row"><span>Jami</span><span class="total" id="total">0 so'm</span></div>
+  <label>Ismingiz<input id="nm" autocomplete="name" placeholder="Masalan: Aziz"></label>
+  <label>Manzil<input id="adr" autocomplete="street-address" placeholder="Ko'cha, uy, xonadon"></label>
+  <div class="acts" style="margin-top:4px">
+   <button class="gold" type="button" id="copy">Matnni nusxalash</button>
+   <a class="tg" id="tg" href="https://t.me/lazzat_kafe_demo">Telegramda yozish</a>
+   <button class="close" type="button" id="cls">Yopish</button>
+  </div>
+  <p class="msg" id="msg">Matnni nusxalang va Telegramda kafega yuboring.</p>
+ </div>
+</dialog>
+
+<script>
+{
+const cats=['Taomlar','Salatlar','Non va ichimliklar'];
+const menu=[
+ {id:'osh',c:0,i:'osh',n:"To'y oshi",d:"Devzira guruch, qazi, bedana tuxumi va mol go'shti.",p:45000},
+ {id:'shorva',c:0,i:'shorva',n:"Sho'rva",d:"Qo'y go'shti, kartoshka va sabzavotlar bilan.",p:32000},
+ {id:'manti',c:0,i:'manti',n:'Manti (4 dona)',d:"Qo'l qiymasi va piyoz, qatiq bilan beriladi.",p:36000},
+ {id:'shashlik',c:0,i:'shashlik',n:'Shashlik',d:"Mol go'shtidan, piyoz va non bilan. 1 six.",p:22000},
+ {id:'lagmon',c:0,i:'lagmon',n:"Lag'mon",d:"Qo'lda cho'zilgan xamir, qovurilgan sabzavot.",p:34000},
+ {id:'achchiq',c:1,i:'achchiq',n:'Achchiq-chuchuk',d:'Pomidor, piyoz va qalampir.',p:15000},
+ {id:'shakarob',c:1,i:'shakarob',n:'Shakarob',d:'Pomidor, bodring, ko\'kat.',p:14000},
+ {id:'olivye',c:1,i:'olivye',n:'Olivye',d:'Klassik retsept, mol go\'shti bilan.',p:20000},
+ {id:'non',c:2,i:'non',n:'Tandir non',d:'Har kuni yangi yopiladi.',p:5000},
+ {id:'choy',c:2,i:'choy',n:"Ko'k choy (choynak)",d:'Limon va novvot bilan.',p:8000},
+ {id:'kompot',c:2,i:'kompot',n:'Kompot (1 l)',d:'Uyda tayyorlangan, mevali.',p:15000}
+];
+const $=s=>document.getElementById(s);
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+" so'm";
+let cat=0;const cart={};
+
+const drawTabs=()=>{$('tabs').innerHTML=cats.map((c,k)=>`<button type="button" role="tab" aria-selected="${k===cat}" data-k="${k}">${c}</button>`).join('')};
+const drawGrid=()=>{$('grid').innerHTML=menu.filter(m=>m.c===cat).map(m=>{
+ const q=cart[m.id]||0;
+ const ctl=q?`<div class="qty"><button type="button" data-m="${m.id}" aria-label="Kamaytirish">−</button><span>${q}</span><button type="button" data-p="${m.id}" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" type="button" data-p="${m.id}">Savatga</button>`;
+ return `<article class="item"><div class="pic"><img src="img/${m.i}.jpg" alt="${m.n}" loading="lazy" width="640" height="420"></div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${fmt(m.p)}</span>${ctl}</div></div></article>`}).join('')};
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sum=()=>menu.reduce((a,m)=>a+(cart[m.id]||0)*m.p,0);
+const refresh=()=>{drawGrid();$('cartCount').textContent=count()};
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.k;drawTabs();drawGrid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p)cart[b.dataset.p]=(cart[b.dataset.p]||0)+1;
+ if(b.dataset.m){cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m]}
+ refresh()});
+
+const orderText=()=>{const rows=menu.filter(m=>cart[m.id]).map(m=>`${m.n} × ${cart[m.id]} = ${fmt(m.p*cart[m.id])}`);
+ return ['Yangi buyurtma',...rows,`Jami: ${fmt(sum())}`,`Ism: ${$('nm').value||'-'}`,`Manzil: ${$('adr').value||'-'}`].join('\n')};
+const openCart=()=>{
+ const rows=menu.filter(m=>cart[m.id]);
+ $('lines').innerHTML=rows.length?rows.map(m=>`<li><span>${m.n} × ${cart[m.id]}</span><b>${fmt(m.p*cart[m.id])}</b></li>`).join(''):'<li>Savat bo\'sh. Menyudan taom tanlang.</li>';
+ $('total').textContent=fmt(sum());$('msg').textContent='Matnni nusxalang va Telegramda kafega yuboring.';
+ $('dlg').showModal()};
+$('cartBtn').addEventListener('click',openCart);
+$('cls').addEventListener('click',()=>$('dlg').close());
+$('copy').addEventListener('click',async()=>{
+ if(!count()){$('msg').textContent='Avval savatga taom qo\'shing.';return}
+ try{await navigator.clipboard.writeText(orderText());$('msg').textContent='Nusxalandi. Endi Telegramda yuboring.'}
+ catch{$('msg').textContent='Nusxalab bo\'lmadi. Buyurtmani qo\'lda yozing.'}});
+$('goMenu').addEventListener('click',()=>$('menyu').scrollIntoView());
+$('goCall').addEventListener('click',()=>$('aloqa').scrollIntoView());
+
+drawTabs();refresh();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
