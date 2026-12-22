@@ -113,6 +113,9 @@ dialog::backdrop{background:#06123088}
 .tg{background:var(--tq);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;min-height:46px;padding:0 22px;font-weight:800}
 .close{background:var(--soft);color:var(--ink)}
 .msg{font-size:14px;color:var(--mute);min-height:1.2em;margin:0}
+.msg.ok{color:light-dark(#137a3a,#6fdc96);font-weight:800}.msg.err{color:light-dark(#b3261e,#ff9b93);font-weight:800}
+.ordf{display:flex;flex-direction:column;gap:12px}
+button:disabled{opacity:.6;cursor:wait;transform:none}
 
 @media(max-width:760px){
  .hero{padding-top:28px}
@@ -143,7 +146,7 @@ dialog::backdrop{background:#06123088}
  <div class="wrap">
   <div>
    <h1>Haqiqiy o'zbek oshi va milliy taomlar</h1>
-   <p>Qozonda tayyorlangan osh, tandir non va xushbo'y choy. Taomlarni tanlang, savatga qo'shing va Telegram orqali buyurtma bering.</p>
+   <p>Qozonda tayyorlangan osh, tandir non va xushbo'y choy. Taomlarni tanlang, savatga qo'shing va bir tugma bilan buyurtma bering.</p>
    <div class="acts">
     <button class="gold" type="button" id="goMenu">Menyuni ko'rish</button>
     <button class="ghost" type="button" id="goCall">Joy band qilish</button>
@@ -169,7 +172,7 @@ dialog::backdrop{background:#06123088}
   <div class="head">
    <h2>Menyu</h2>
    <svg class="orn" viewBox="0 0 150 16" aria-hidden="true"><path d="M0 8h55M95 8h55" stroke="#2aa6b8" stroke-width="2"/><g fill="none" stroke="#1c4597" stroke-width="2"><rect x="68" y="1" width="14" height="14" transform="rotate(45 75 8)"/></g><circle cx="75" cy="8" r="3" fill="#e9a72b"/></svg>
-   <p>Narxlar so'mda. Savatdagi buyurtma Telegram orqali yuboriladi.</p>
+   <p>Narxlar so'mda. Buyurtma darhol kafega yetib boradi, operator sizga qo'ng'iroq qiladi.</p>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="grid" id="grid"></div>
@@ -230,14 +233,17 @@ dialog::backdrop{background:#06123088}
   <h3 id="dlgT">Buyurtmangiz</h3>
   <ul class="lines" id="lines"></ul>
   <div class="row"><span>Jami</span><span class="total" id="total">0 so'm</span></div>
-  <label>Ismingiz<input id="nm" autocomplete="name" placeholder="Masalan: Aziz"></label>
-  <label>Manzil<input id="adr" autocomplete="street-address" placeholder="Ko'cha, uy, xonadon"></label>
+  <form id="ord" class="ordf" novalidate>
+  <label>Ismingiz<input id="nm" name="name" autocomplete="name" placeholder="Masalan: Aziz" required maxlength="60"></label>
+  <label>Telefon<input id="tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required maxlength="30"></label>
+  <label>Manzil<input id="adr" name="address" autocomplete="street-address" placeholder="Ko'cha, uy, xonadon" required maxlength="200"></label>
+  <label>Izoh (ixtiyoriy)<input id="note" name="note" placeholder="Masalan: piyozsiz, 3-qavat" maxlength="300"></label>
   <div class="acts" style="margin-top:4px">
-   <button class="gold" type="button" id="copy">Matnni nusxalash</button>
-   <a class="tg" id="tg" href="https://t.me/lazzat_kafe_demo">Telegramda yozish</a>
+   <button class="gold" type="submit" id="send">Buyurtma berish</button>
    <button class="close" type="button" id="cls">Yopish</button>
   </div>
-  <p class="msg" id="msg">Matnni nusxalang va Telegramda kafega yuboring.</p>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
  </div>
 </dialog>
 
@@ -276,19 +282,31 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.m){cart[b.dataset.m]--;if(cart[b.dataset.m]<=0)delete cart[b.dataset.m]}
  refresh()});
 
-const orderText=()=>{const rows=menu.filter(m=>cart[m.id]).map(m=>`${m.n} × ${cart[m.id]} = ${fmt(m.p*cart[m.id])}`);
- return ['Yangi buyurtma',...rows,`Jami: ${fmt(sum())}`,`Ism: ${$('nm').value||'-'}`,`Manzil: ${$('adr').value||'-'}`].join('\n')};
+const say=(t,k='')=>{$('msg').textContent=t;$('msg').className='msg '+k};
 const openCart=()=>{
  const rows=menu.filter(m=>cart[m.id]);
  $('lines').innerHTML=rows.length?rows.map(m=>`<li><span>${m.n} × ${cart[m.id]}</span><b>${fmt(m.p*cart[m.id])}</b></li>`).join(''):'<li>Savat bo\'sh. Menyudan taom tanlang.</li>';
- $('total').textContent=fmt(sum());$('msg').textContent='Matnni nusxalang va Telegramda kafega yuboring.';
+ $('total').textContent=fmt(sum());say(rows.length?"Ma'lumotlarni yozing va «Buyurtma berish»ni bosing.":'');$('send').disabled=!rows.length;
  $('dlg').showModal()};
 $('cartBtn').addEventListener('click',openCart);
 $('cls').addEventListener('click',()=>$('dlg').close());
-$('copy').addEventListener('click',async()=>{
- if(!count()){$('msg').textContent='Avval savatga taom qo\'shing.';return}
- try{await navigator.clipboard.writeText(orderText());$('msg').textContent='Nusxalandi. Endi Telegramda yuboring.'}
- catch{$('msg').textContent='Nusxalab bo\'lmadi. Buyurtmani qo\'lda yozing.'}});
+$('ord').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!count())return say("Avval savatga taom qo'shing.",'err');
+ const f={name:$('nm').value.trim(),phone:$('tel').value.trim(),address:$('adr').value.trim(),note:$('note').value.trim()};
+ if(f.name.length<2){$('nm').focus();return say('Ismingizni yozing.','err')}
+ if(f.phone.replace(/\D/g,'').length<9){$('tel').focus();return say("Telefon raqamni to'liq yozing.",'err')}
+ if(f.address.length<3){$('adr').focus();return say('Manzilni yozing.','err')}
+ $('send').disabled=true;say('Yuborilmoqda…');
+ try{
+  const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,items:cart})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||'Xatolik');
+  for(const k in cart)delete cart[k];refresh();
+  $('lines').innerHTML='<li>Rahmat! Buyurtmangiz qabul qilindi.</li>';$('total').textContent=fmt(j.total);
+  $('note').value='';say("✓ Buyurtma yuborildi. Tez orada qo'ng'iroq qilamiz.",'ok');
+ }catch(err){$('send').disabled=false;say((err.message&&err.message!=='Failed to fetch'?err.message:"Internet bilan muammo. Qaytadan urinib ko'ring.")+' Tel: +998 90 123 45 67','err')}
+});
 $('goMenu').addEventListener('click',()=>$('menyu').scrollIntoView());
 $('goCall').addEventListener('click',()=>$('aloqa').scrollIntoView());
 
